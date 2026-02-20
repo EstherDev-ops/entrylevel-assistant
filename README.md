@@ -1,26 +1,42 @@
-# CareerMate
+# CareerMate — Entry-Level Developer Assistant MVP
 
-**CareerMate** is an MVP web tool that helps entry-level developers improve their resumes and land more interviews.  
-It analyzes your resume, identifies skill gaps, and suggests **projects** you can build to strengthen your profile.
+CareerMate is a web tool designed to help entry-level developers improve their resumes and land more interviews.  
+It analyzes resumes, identifies skill gaps, and suggests projects to strengthen your profile.  
 
----
-
-## Features
-
-- Get an **ATS score** for your resume.
-- Detect **missing skills or keywords**.
-- Receive **project ideas** tailored to your experience level.
-- Get **actionable tips** to improve your resume.
-
-> ⚠️ Some features are **coming soon** — your feedback will help shape them!
+🌍 **Live Demo:** [entrylevel-assistant.vercel.app](https://entrylevel-assistant.vercel.app)  
 
 ---
 
-## Getting Started
+## ✨ Features
 
-### 1. Install Dependencies
+- **ATS Resume Scoring** — Get an automated score for your resume  
+- **Skill Gap Detection** — Identify missing skills or keywords  
+- **Project Recommendations** — Receive project ideas tailored to your experience level  
+- **Actionable Resume Tips** — Improve formatting, structure, and content  
+- ⚠️ Some features are coming soon — your feedback helps shape them!  
 
+---
+
+## 🛠️ Technologies Used
+
+- **Frontend Framework:** Next.js / React  
+- **Language:** TypeScript  
+- **Styling:** CSS / Tailwind (if applicable)  
+- **Deployment:** Vercel  
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
 ```bash
+git clone https://github.com/EstherDev-ops/entrylevel-assistant.git
+cd entrylevel-assistant
+
 npm install
 # or
-yarn
+yarn install
+
+npm run dev
+# or
+yarn dev
