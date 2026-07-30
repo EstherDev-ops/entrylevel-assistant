@@ -204,7 +204,7 @@ export default function UploadSection({
       <section className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8">
         <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
           2. Paste Job Description{" "}
-          <span className="text-base font-normal text-gray-500">
+          <span className="text-base font-normal text-gray-600">
             (Optional but Recommended)
           </span>
         </h3>

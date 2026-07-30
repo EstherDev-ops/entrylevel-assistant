@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   CheckCircle,
   XCircle,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { ComprehensiveAnalysis } from "@/types";
 import { useRouter } from "next/navigation";
+import PracticeModal from "@/components/PracticeModal";
 
 interface ResultsDisplayProps {
   analysis: ComprehensiveAnalysis;
@@ -24,6 +26,7 @@ interface ResultsDisplayProps {
 
 export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
   const router = useRouter();
+  const [isPracticeOpen, setIsPracticeOpen] = useState(false);
 
   const getScoreColor = (score: number) => {
     if (score >= 80)
@@ -38,11 +41,7 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
         text: "text-yellow-700",
         bar: "bg-yellow-500",
       };
-    return {
-      bg: "bg-red-100",
-      text: "text-red-700",
-      bar: "bg-red-500",
-    };
+    return { bg: "bg-red-100", text: "text-red-700", bar: "bg-red-500" };
   };
 
   return (
@@ -61,7 +60,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
         {/* Overall ATS Score Card */}
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
           <div className="flex flex-col md:flex-row items-center gap-8">
-            {/* Circular Score */}
             <div className="relative w-48 h-48 shrink-0">
               <svg className="w-48 h-48 transform -rotate-90">
                 <circle
@@ -107,7 +105,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
               </div>
             </div>
 
-            {/* ATS Breakdown */}
             <div className="flex-1 w-full">
               <h2 className="text-xl font-bold text-gray-900 mb-4">
                 ATS Match Breakdown
@@ -138,7 +135,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
             </div>
           </div>
 
-          {/* Honest Feedback */}
           <div className="mt-6 bg-linear-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-lg p-4">
             <div className="flex items-start gap-3">
               <Brain className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
@@ -164,11 +160,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            {/* High Priority */}
             <div className="bg-red-50 border border-red-200 rounded-xl p-4">
               <h3 className="font-bold text-red-900 mb-3 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5" />
-                High Priority
+                <AlertCircle className="w-5 h-5" /> High Priority
               </h3>
               <ul className="space-y-2">
                 {analysis.missingKeywords.highPriority.map((keyword) => (
@@ -183,11 +177,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
               </ul>
             </div>
 
-            {/* Medium Priority */}
             <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
               <h3 className="font-bold text-yellow-900 mb-3 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5" />
-                Medium Priority
+                <AlertCircle className="w-5 h-5" /> Medium Priority
               </h3>
               <ul className="space-y-2">
                 {analysis.missingKeywords.mediumPriority.map((keyword) => (
@@ -203,11 +195,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
             </div>
           </div>
 
-          {/* Keywords Present */}
           <div className="bg-green-50 border border-green-200 rounded-xl p-4">
             <h3 className="font-bold text-green-900 mb-3 flex items-center gap-2">
-              <CheckCircle className="w-5 h-5" />
-              Keywords You Have
+              <CheckCircle className="w-5 h-5" /> Keywords You Have
             </h3>
             <div className="flex flex-wrap gap-2">
               {analysis.presentKeywords.map((keyword) => (
@@ -222,7 +212,7 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
           </div>
         </div>
 
-        {/* Weak Verbs Detection */}
+        {/* Weak Verbs */}
         {analysis.weakVerbs && analysis.weakVerbs.length > 0 && (
           <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-200">
             <div className="flex items-center gap-3 mb-6">
@@ -231,11 +221,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                 Weak Verbs Detected
               </h2>
             </div>
-
             <p className="text-gray-600 mb-6">
               Replace these weak verbs to make your resume more impactful:
             </p>
-
             <div className="space-y-4">
               {analysis.weakVerbs.map((verb, idx) => (
                 <div
@@ -275,7 +263,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
           </div>
 
           <div className="space-y-6">
-            {/* Summary Section */}
             {analysis.sections.summary && (
               <div className="border-2 border-indigo-200 rounded-xl p-6 bg-indigo-50">
                 <div className="flex items-center justify-between mb-4">
@@ -288,12 +275,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                     {analysis.sections.summary.score}%
                   </span>
                 </div>
-
                 <p className="text-gray-700 mb-4 italic">
                   &ldquo;{analysis.sections.summary.feedback}&rdquo;
                 </p>
-
-                {/* Before/After */}
                 {analysis.sections.summary.original &&
                   analysis.sections.summary.improved && (
                     <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -308,7 +292,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                           {analysis.sections.summary.original}
                         </p>
                       </div>
-
                       <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                         <div className="flex items-center gap-2 mb-2">
                           <CheckCircle className="w-4 h-4 text-green-600" />
@@ -322,8 +305,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                       </div>
                     </div>
                   )}
-
-                {/* Suggestions */}
                 {analysis.sections.summary.suggestions &&
                   analysis.sections.summary.suggestions.length > 0 && (
                     <div className="bg-white border border-indigo-200 rounded-lg p-4">
@@ -347,7 +328,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
               </div>
             )}
 
-            {/* Experience Section */}
             {analysis.sections.experience && (
               <div className="border-2 border-purple-200 rounded-xl p-6 bg-purple-50">
                 <div className="flex items-center justify-between mb-4">
@@ -360,12 +340,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                     {analysis.sections.experience.score}%
                   </span>
                 </div>
-
                 <p className="text-gray-700 mb-4 italic">
                   &ldquo;{analysis.sections.experience.feedback}&rdquo;
                 </p>
-
-                {/* Bullet Improvements */}
                 {analysis.sections.experience.bulletImprovements &&
                   analysis.sections.experience.bulletImprovements.length >
                     0 && (
@@ -380,7 +357,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                             className="bg-white border border-purple-200 rounded-lg p-4"
                           >
                             <div className="space-y-3">
-                              {/* Original */}
                               <div>
                                 <span className="text-xs font-bold text-red-600 uppercase mb-1 block">
                                   Original
@@ -399,10 +375,7 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                                   ))}
                                 </div>
                               </div>
-
                               <ArrowRight className="w-5 h-5 text-purple-600 mx-auto" />
-
-                              {/* Improved */}
                               <div>
                                 <span className="text-xs font-bold text-green-600 uppercase mb-1 block">
                                   Improved
@@ -417,8 +390,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                       )}
                     </div>
                   )}
-
-                {/* Suggestions */}
                 {analysis.sections.experience.suggestions &&
                   analysis.sections.experience.suggestions.length > 0 && (
                     <div className="bg-white border border-purple-200 rounded-lg p-4 mt-4">
@@ -442,7 +413,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
               </div>
             )}
 
-            {/* Projects Section */}
             {analysis.sections.projects && (
               <div className="border-2 border-blue-200 rounded-xl p-6 bg-blue-50">
                 <div className="flex items-center justify-between mb-4">
@@ -453,12 +423,9 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                     {analysis.sections.projects.score}%
                   </span>
                 </div>
-
                 <p className="text-gray-700 mb-4 italic">
                   &ldquo;{analysis.sections.projects.feedback}&rdquo;
                 </p>
-
-                {/* Project Conversions */}
                 {analysis.sections.projects.conversions &&
                   analysis.sections.projects.conversions.length > 0 && (
                     <div className="space-y-4">
@@ -507,8 +474,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                       )}
                     </div>
                   )}
-
-                {/* Suggestions */}
                 {analysis.sections.projects.suggestions &&
                   analysis.sections.projects.suggestions.length > 0 && (
                     <div className="bg-white border border-blue-200 rounded-lg p-4 mt-4">
@@ -543,12 +508,10 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                 Skill Gap Analysis
               </h2>
             </div>
-
             <p className="text-gray-700 mb-4">
               To be competitive for this role, consider learning these
               technologies:
             </p>
-
             <div className="flex flex-wrap gap-3">
               {analysis.skillGaps.map((skill) => (
                 <div
@@ -563,39 +526,34 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
           </div>
         )}
 
-        {/* 🆕 PROJECT IDEAS SECTION - ADDED HERE */}
+        {/* Project Ideas */}
         {analysis.projectIdeas && analysis.projectIdeas.length > 0 && (
-          <div className="bg-linear-to-r from-blue-600 to-indigo-600 rounded-2xl shadow-xl p-6 md:p-8 text-white">
+          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-200">
             <div className="flex items-center gap-3 mb-4">
-              <Lightbulb className="w-8 h-8" />
-              <h2 className="text-2xl md:text-3xl font-bold">
+              <Lightbulb className="w-8 h-8 text-indigo-600" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
                 {analysis.sections.projects.score === 0
                   ? "Project Ideas to Stand Out"
                   : "Upgrade Your Projects"}
               </h2>
             </div>
-
-            <p className="text-blue-100 leading-relaxed mb-6">
+            <p className="text-gray-600 leading-relaxed mb-6">
               {analysis.sections.projects.score === 0
                 ? "Your resume lacks projects that match this job description. Here are 3 impactful projects tailored to the role's requirements."
                 : `Your current projects don't align well with this job (scored ${analysis.sections.projects.score}%). Here are 3 stronger alternatives that better demonstrate the skills this employer is looking for.`}
             </p>
-
-            {/* Project Cards */}
             <div className="space-y-6">
               {analysis.projectIdeas.map((project, idx) => (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl shadow-lg border-2 border-indigo-200 p-6 md:p-8 hover:shadow-xl transition-all duration-300 hover:border-indigo-300 text-gray-900"
+                  className="bg-gray-50 rounded-2xl border border-gray-200 p-6 md:p-8 hover:border-indigo-300 transition-all duration-300"
                 >
-                  {/* Card Header */}
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="flex items-center justify-center w-12 h-12 bg-linear-to-br from-indigo-600 to-purple-600 text-white rounded-full text-xl font-bold shrink-0">
+                    <div className="flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-700 rounded-full text-xl font-bold shrink-0">
                       {idx + 1}
                     </div>
-
                     <div className="flex-1">
-                      <h3 className="text-xl md:text-2xl font-bold mb-2 text-gray-900">
+                      <h3 className="text-xl font-bold mb-2 text-gray-900">
                         {project.title}
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
@@ -603,8 +561,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                       </p>
                     </div>
                   </div>
-
-                  {/* Tech Stack */}
                   <div className="mb-6">
                     <div className="flex items-center gap-2 mb-3">
                       <Zap className="w-5 h-5 text-indigo-600" />
@@ -612,20 +568,17 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                         Tech Stack:
                       </span>
                     </div>
-
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1.5 bg-indigo-100 text-indigo-800 rounded-lg text-sm font-medium border border-indigo-300"
+                          className="px-3 py-1.5 bg-indigo-100 text-indigo-800 rounded-lg text-sm font-medium border border-indigo-200"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
-
-                  {/* Time & Difficulty */}
                   <div className="flex flex-wrap items-center gap-4 mb-6 pb-6 border-b border-gray-200">
                     <div className="flex items-center gap-2">
                       <Award className="w-5 h-5 text-gray-500" />
@@ -634,7 +587,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                         {project.timeToComplete}
                       </span>
                     </div>
-
                     <div className="flex items-center gap-2">
                       <BarChart3 className="w-5 h-5 text-gray-500" />
                       <span className="text-sm text-gray-700">
@@ -643,8 +595,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                       </span>
                     </div>
                   </div>
-
-                  {/* What It Demonstrates */}
                   <div>
                     <div className="flex items-center gap-2 mb-3">
                       <Sparkles className="w-5 h-5 text-indigo-600" />
@@ -652,7 +602,6 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                         What It Demonstrates:
                       </span>
                     </div>
-
                     <ul className="grid md:grid-cols-2 gap-2">
                       {project.demonstrates.map((skill, i) => (
                         <li
@@ -670,18 +619,15 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
                 </div>
               ))}
             </div>
-
-            {/* Pro Tip */}
-            <div className="mt-8 bg-linear-to-r from-purple-50 to-indigo-50 border-2 border-purple-200 rounded-xl p-6 text-purple-900">
+            <div className="mt-8 bg-indigo-50 border border-indigo-200 rounded-xl p-6">
               <div className="flex items-start gap-3">
-                <Lightbulb className="w-6 h-6 shrink-0 mt-0.5 text-purple-600" />
+                <Lightbulb className="w-6 h-6 shrink-0 mt-0.5 text-indigo-600" />
                 <div>
-                  <h4 className="font-bold mb-2">💡 Pro Tip:</h4>
-                  <p className="text-purple-800 leading-relaxed">
+                  <h4 className="font-bold mb-2 text-indigo-900">Pro tip:</h4>
+                  <p className="text-indigo-800 leading-relaxed">
                     Start with <span className="font-semibold">Project #1</span>{" "}
                     (easiest difficulty) to build portfolio momentum quickly,
-                    then tackle the others. Each project is designed to use
-                    technologies mentioned in the job description.
+                    then tackle the others.
                   </p>
                 </div>
               </div>
@@ -692,41 +638,39 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
         {/* Interview Questions */}
         {analysis.interviewQuestions &&
           analysis.interviewQuestions.length > 0 && (
-            <div className="bg-linear-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl p-6 md:p-8 text-white">
+            <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-200">
               <div className="flex items-center gap-3 mb-6">
-                <MessageSquare className="w-6 h-6" />
-                <h2 className="text-2xl font-bold">
+                <MessageSquare className="w-6 h-6 text-indigo-600" />
+                <h2 className="text-2xl font-bold text-gray-900">
                   Interview Questions (Based on Resume + JD)
                 </h2>
               </div>
-
-              <p className="mb-6 opacity-90">
+              <p className="mb-6 text-gray-600">
                 Expect these questions based on your resume and the job
                 description:
               </p>
-
               <div className="space-y-4">
                 {analysis.interviewQuestions.map((q, idx) => (
                   <div
                     key={idx}
-                    className="bg-white/10 backdrop-blur rounded-xl p-5 hover:bg-white/20 transition-all border border-white/20"
+                    className="bg-gray-50 rounded-xl p-5 hover:bg-gray-100 transition-all border border-gray-200"
                   >
                     <div className="flex items-start gap-3 mb-3">
-                      <span className="flex items-center justify-center w-8 h-8 bg-white/20 rounded-full text-sm font-bold shrink-0">
+                      <span className="flex items-center justify-center w-8 h-8 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold shrink-0">
                         {idx + 1}
                       </span>
-                      <p className="text-white font-medium leading-relaxed">
+                      <p className="text-gray-900 font-medium leading-relaxed">
                         {q.question}
                       </p>
                     </div>
                     <div className="ml-11 space-y-1">
-                      <p className="text-white/80 text-sm">
+                      <p className="text-gray-600 text-sm">
                         <span className="font-semibold">
                           Why they&apos;re asking:
                         </span>{" "}
                         {q.why}
                       </p>
-                      <p className="text-white/70 text-xs italic">
+                      <p className="text-gray-400 text-xs italic">
                         Based on: {q.basedOn}
                       </p>
                     </div>
@@ -735,8 +679,8 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
               </div>
 
               <button
-                onClick={() => alert("Practice feature coming soon!")}
-                className="mt-6 w-full bg-white text-indigo-600 font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-all shadow-lg flex items-center justify-center gap-2"
+                onClick={() => setIsPracticeOpen(true)}
+                className="mt-6 w-full bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl hover:bg-indigo-700 transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 <Zap className="w-5 h-5" />
                 Practice All Questions
@@ -762,6 +706,14 @@ export default function ResultsDisplay({ analysis }: ResultsDisplayProps) {
           </button>
         </div>
       </div>
+
+      {/* Practice Modal */}
+      {isPracticeOpen && (
+        <PracticeModal
+          questions={analysis.interviewQuestions}
+          onClose={() => setIsPracticeOpen(false)}
+        />
+      )}
     </div>
   );
 }
